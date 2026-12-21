@@ -514,6 +514,46 @@
     font-size: 13px;
   }
 
+  /* Contact Section */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .contact-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color .15s;
+  }
+  .contact-card:hover { border-color: var(--accent2); }
+  .contact-card h3 { margin: 0; font-size: 18px; }
+  .contact-card p { margin: 0; color: var(--muted); flex: 1; }
+  .contact-owner {
+    font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Courier New", monospace;
+    font-size: 12px;
+    color: var(--accent);
+  }
+  .daily-pill {
+    font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Courier New", monospace;
+    font-size: 11px;
+    color: var(--ok);
+    background: rgba(76,175,122,.1);
+    border: 1px solid rgba(76,175,122,.35);
+    border-radius: 4px;
+    padding: 3px 8px;
+    white-space: nowrap;
+  }
+  .card-price {
+    color: var(--accent);
+    font-weight: 600;
+    font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Courier New", monospace;
+  }
+
   /* Modal — matches SkrillaKards Guitar Tabs */
   .modal-bg {
     position: fixed;
@@ -607,7 +647,7 @@
   }
 
   @media (max-width: 960px) {
-    .hero-grid, .story-grid { grid-template-columns: 1fr; }
+    .hero-grid, .story-grid, .contact-grid { grid-template-columns: 1fr; }
     .stores-grid { grid-template-columns: 1fr; }
     .sports-grid { grid-template-columns: repeat(2, 1fr); }
     .cards-grid { grid-template-columns: repeat(2, 1fr); }
@@ -629,6 +669,7 @@
     <a href="#singles">Singles</a>
     <a href="#showcase">Card Showcase</a>
     <a href="#story">My Story</a>
+    <a href="#contact">Contact</a>
   </nav>
   <div class="spacer"></div>
   <a class="btn primary" href="https://collx.app/Skrilla242" target="_blank" rel="noopener noreferrer">Shop on CollX</a>
@@ -745,8 +786,9 @@
       <div class="section-head">
         <div>
           <h2>Featured <span>Topps, Bowman &amp; Upper Deck</span> Cards</h2>
-          <p class="section-sub">A look at real singles from the SkrillaKards collection spanning Topps, Bowman, and Upper Deck. Click any card for a closer view.</p>
+          <p class="section-sub">A daily rotating look at real singles from the SkrillaKards CollX store spanning Topps, Bowman, and Upper Deck. Click any card for a closer view.</p>
         </div>
+        <span class="daily-pill" id="dailyBanner">Refreshes Daily</span>
       </div>
 
       <div class="filter-bar" role="region" aria-label="Filter showcase cards">
@@ -761,6 +803,7 @@
           <option value="Baseball">Baseball</option>
           <option value="Hockey">Hockey</option>
         </select>
+        <button type="button" id="toggleAllBtn" class="pill" title="Switch between today's daily picks and all loaded cards">Show All</button>
         <span class="count" id="cardCount"></span>
       </div>
 
@@ -809,15 +852,48 @@
       </div>
     </div>
   </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Contact <span>SkrillaKards</span></h2>
+          <p class="section-sub">Questions about a card, looking for a specific player or team, or interested in bundling singles?</p>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <span class="contact-owner">OWNER: GENE ROSENTHAL</span>
+          <h3>Email</h3>
+          <p>Reach out to <a href="mailto:SkrillaKards@gmail.com">SkrillaKards@gmail.com</a> for inquiries, card requests, or bulk single deals.</p>
+          <div>
+            <a class="btn primary" href="mailto:SkrillaKards@gmail.com">Email SkrillaKards@gmail.com &rarr;</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <span class="contact-owner">INSTAGRAM: @SKRILLAKARDS</span>
+          <h3>Direct Message on Instagram</h3>
+          <p>You can also send a direct message via Instagram at my handle <a href="https://www.instagram.com/skrillakards/" target="_blank" rel="noopener noreferrer">@skrillakards</a>.</p>
+          <div>
+            <a class="btn" href="https://www.instagram.com/skrillakards/" target="_blank" rel="noopener noreferrer">DM @skrillakards on Instagram &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap footer-row">
-    <div><span class="brand" style="font-size:16px">Skrilla<span>Kards</span></span> &middot; Sports Card Singles</div>
+    <div>
+      <span class="brand" style="font-size:16px">Skrilla<span>Kards</span></span> &middot; Sports Card Singles
+      <div style="margin-top:4px;font-size:12px">Page Last Modified: <span id="lastModified">__LAST_MODIFIED__</span></div>
+    </div>
     <div class="footer-links">
       <a href="https://collx.app/Skrilla242" target="_blank" rel="noopener noreferrer">CollX Store</a>
       <a href="https://www.buysportscards.com/Seller/0b014bdbc6/SkrillaKards" target="_blank" rel="noopener noreferrer">BuySportsCards.com</a>
       <a href="https://www.instagram.com/skrillakards/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="mailto:SkrillaKards@gmail.com">SkrillaKards@gmail.com</a>
     </div>
   </div>
 </footer>
@@ -838,7 +914,7 @@
           <dt>Era</dt><dd id="mEra"></dd>
         </dl>
         <div class="modal-actions">
-          <a class="btn primary" href="https://collx.app/Skrilla242" target="_blank" rel="noopener noreferrer">Shop on CollX</a>
+          <a class="btn primary" id="mCollxLink" href="https://collx.app/Skrilla242" target="_blank" rel="noopener noreferrer">Shop on CollX</a>
           <a class="btn" href="https://www.buysportscards.com/Seller/0b014bdbc6/SkrillaKards" target="_blank" rel="noopener noreferrer">BuySportsCards</a>
           <button type="button" id="mClose">Close</button>
         </div>
@@ -851,21 +927,57 @@
 "use strict";
 
 const CARDS = /*__CARDS__*/[];
+const DAILY_LIMIT = 8;
 
 let activeBrand = "All";
 let activeSport = "All";
+let showAllCards = false;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 }[c]));
 
+function dailySeed() {
+  const now = new Date();
+  const key = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i++) {
+    h ^= key.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return { key, seed: h >>> 0 };
+}
+
+function seededShuffle(items, seed) {
+  const arr = items.slice();
+  let s = seed || 1;
+  for (let i = arr.length - 1; i > 0; i--) {
+    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+    const j = s % (i + 1);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+const DAILY = dailySeed();
+const DAILY_CARDS = seededShuffle(CARDS, DAILY.seed);
+
+function formatTodayLabel() {
+  return new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
 function renderHeroTrio() {
-  const picks = [
-    CARDS.find(c => c.id === "topps-brady"),
-    CARDS.find(c => c.id === "bowman-wood"),
-    CARDS.find(c => c.id === "upperdeck-jordan")
-  ].filter(Boolean);
+  const brands = ["Topps", "Bowman", "Upper Deck"];
+  const picks = [];
+  for (const b of brands) {
+    const match = DAILY_CARDS.find(c => c.brand === b && !picks.includes(c));
+    if (match) picks.push(match);
+  }
+  for (const c of DAILY_CARDS) {
+    if (picks.length >= 3) break;
+    if (!picks.includes(c)) picks.push(c);
+  }
 
   $("heroTrio").innerHTML = picks.map(c => `
     <div class="hero-card" data-open="${esc(c.id)}" tabindex="0" role="button" aria-label="View ${esc(c.player)}">
@@ -879,19 +991,36 @@ function renderHeroTrio() {
 }
 
 function renderCards() {
-  const filtered = CARDS.filter(c =>
+  const filtered = DAILY_CARDS.filter(c =>
     (activeBrand === "All" || c.brand === activeBrand) &&
     (activeSport === "All" || c.sport === activeSport)
   );
 
-  $("cardCount").textContent = `Showing ${filtered.length} of ${CARDS.length} featured cards`;
+  const isFiltered = activeBrand !== "All" || activeSport !== "All";
+  const visible = (showAllCards || isFiltered) ? filtered : filtered.slice(0, DAILY_LIMIT);
 
-  if (!filtered.length) {
+  $("dailyBanner").textContent = `Daily Picks · ${formatTodayLabel()}`;
+  const toggleBtn = $("toggleAllBtn");
+  if (CARDS.length > DAILY_LIMIT && !isFiltered) {
+    toggleBtn.style.display = "";
+    toggleBtn.classList.toggle("active", showAllCards);
+    toggleBtn.textContent = showAllCards ? `Today's ${DAILY_LIMIT} Picks` : `Show All (${CARDS.length})`;
+  } else {
+    toggleBtn.style.display = "none";
+  }
+
+  $("cardCount").textContent = isFiltered
+    ? `Showing ${visible.length} matching card${visible.length === 1 ? "" : "s"}`
+    : showAllCards
+      ? `Showing all ${visible.length} cards`
+      : `Today's ${visible.length} of ${CARDS.length} featured cards (refreshes daily)`;
+
+  if (!visible.length) {
     $("cardsGrid").innerHTML = `<div class="empty-state">No featured cards match that filter. Try selecting All Brands or All Sports.</div>`;
     return;
   }
 
-  $("cardsGrid").innerHTML = filtered.map(c => `
+  $("cardsGrid").innerHTML = visible.map(c => `
     <article class="card-item" data-open="${esc(c.id)}" tabindex="0" role="button" aria-label="Inspect ${esc(c.player)}">
       <div class="card-img-wrap">
         <img src="${c.src}" alt="${esc(c.set + ' ' + c.number + ' ' + c.player)}">
@@ -905,7 +1034,7 @@ function renderCards() {
         <div class="card-set">${esc(c.set)}</div>
         <h3 class="card-title">${esc(c.number)} ${esc(c.player)}</h3>
         <div class="card-foot">
-          <span class="era">${esc(c.era)}</span>
+          <span class="${c.price ? 'card-price' : 'era'}">${esc(c.price || c.era)}</span>
           <span>Inspect &rarr;</span>
         </div>
       </div>
@@ -927,9 +1056,10 @@ function openModal(id) {
   $("mSet").textContent = c.set;
   $("mBrand").textContent = c.brand;
   $("mSport").textContent = c.sport;
-  $("mNumber").textContent = c.number;
-  $("mGrade").textContent = c.grade;
+  $("mNumber").textContent = c.number || "—";
+  $("mGrade").textContent = c.price ? `${c.grade} · ${c.price}` : c.grade;
   $("mEra").textContent = c.era;
+  $("mCollxLink").href = c.url || "https://collx.app/Skrilla242";
   $("cardModal").classList.add("show");
 }
 
@@ -947,6 +1077,11 @@ document.querySelectorAll("[data-brand]").forEach(btn => {
 
 $("sportSelect").addEventListener("change", e => {
   activeSport = e.target.value;
+  renderCards();
+});
+
+$("toggleAllBtn").addEventListener("click", () => {
+  showAllCards = !showAllCards;
   renderCards();
 });
 

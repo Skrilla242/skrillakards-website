@@ -1,7 +1,8 @@
 pages:
   stage: deploy
-  image: alpine:latest
+  image: python:3.12-alpine
   script:
+    - python3 build.py --sync-collx
     - mkdir -p public
     - cp index.html public/index.html
     - echo "CI_PAGES_URL=$CI_PAGES_URL"
@@ -9,4 +10,5 @@ pages:
     paths:
       - public
   rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
