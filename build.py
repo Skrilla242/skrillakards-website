@@ -168,7 +168,7 @@ def detect_sport(set_name: str, player: str) -> str:
     low_player = player.lower()
     if "football" in low_set or "nfl" in low_set:
         return "Football"
-    if "basketball" in low_set or "nba" in low_set or "slam" in low_set:
+    if "basketball" in low_set or "nba" in low_set or "slam" in low_set or re.search(r"20\d{2}-\d{2}\s+topps\s+flagship", low_set):
         return "Basketball"
     if "hockey" in low_set or "nhl" in low_set or "young guns" in low_set or "future watch" in low_set or "sp authentic" in low_set:
         return "Hockey"
