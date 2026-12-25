@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SkrillaKards — Sports Card Singles</title>
+<link rel="icon" type="image/png" href="__LOGO_SRC__">
 <meta name="description" content="SkrillaKards sells Football, Basketball, Baseball, and Hockey singles on CollX and BuySportsCards.com. Topps, Bowman, and Upper Deck cards from the early 90s to modern releases.">
 <style>
   :root {
@@ -49,8 +50,17 @@
     letter-spacing: .5px;
     white-space: nowrap;
     color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
   }
   .brand span { color: var(--accent); }
+  .brand-logo {
+    height: 40px;
+    width: auto;
+    display: block;
+    filter: drop-shadow(0 1px 2px rgba(255,255,255,.18));
+  }
   nav.topnav {
     display: flex;
     align-items: center;
@@ -663,7 +673,7 @@
 <body>
 
 <header>
-  <a class="brand" href="#top">Skrilla<span>Kards</span></a>
+  <a class="brand" href="#top"><img class="brand-logo" src="__LOGO_SRC__" alt="SkrillaKards logo"><span><b style="color:var(--text)">Skrilla</b>Kards</span></a>
   <nav class="topnav" aria-label="Primary">
     <a href="#stores">Shop &amp; Follow</a>
     <a href="#singles">Singles</a>

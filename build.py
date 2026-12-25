@@ -299,9 +299,12 @@ def main() -> None:
         print(f"Loaded {len(cards)} local fallback cards")
 
     modified_date = format_modified_date()
+    logo_bytes = (ROOT / "images" / "logo.png").read_bytes()
+    logo_uri = "data:image/png;base64," + base64.b64encode(logo_bytes).decode("ascii")
     html = (ROOT / "src" / "index.html").read_text(encoding="utf-8")
     out = html.replace("/*__CARDS__*/[]", json.dumps(cards, ensure_ascii=False))
     out = out.replace("__LAST_MODIFIED__", modified_date)
+    out = out.replace("__LOGO_SRC__", logo_uri)
     (ROOT / "index.html").write_text(out, encoding="utf-8")
     print(f"Built index.html with {len(cards)} embedded card images ({len(out):,} bytes), last modified {modified_date}")
 
