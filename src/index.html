@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e2128">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>SkrillaKards — Sports Card Singles</title>
 <link rel="icon" type="image/png" href="__LOGO_SRC__">
 <meta name="description" content="SkrillaKards sells Football, Basketball, Baseball, and Hockey singles on CollX and BuySportsCards.com. Topps, Bowman, and Upper Deck cards from the early 90s to modern releases.">
@@ -26,6 +29,12 @@
     background: var(--bg);
     color: var(--text);
     font: 14px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+  a, button, select, [role="button"] {
+    -webkit-tap-highlight-color: rgba(240, 166, 64, .2);
+    touch-action: manipulation;
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { color: var(--accent2); }
@@ -34,14 +43,22 @@
   header {
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 20;
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 10px 20px;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 20px 10px;
     background: var(--panel);
     border-bottom: 1px solid var(--line);
     flex-wrap: wrap;
+  }
+  .menu-toggle {
+    display: none;
+    padding: 6px 10px;
+    min-width: 44px;
+    min-height: 40px;
+    font-size: 18px;
+    line-height: 1;
   }
   .brand {
     margin: 0 12px 0 0;
@@ -130,6 +147,7 @@
   section {
     padding: 48px 0;
     border-bottom: 1px solid var(--line);
+    scroll-margin-top: 68px;
   }
   section:last-of-type { border-bottom: none; }
   .section-head {
@@ -639,7 +657,7 @@
   footer {
     background: var(--panel);
     border-top: 1px solid var(--line);
-    padding: 22px 0;
+    padding: 22px 0 calc(22px + env(safe-area-inset-bottom, 0px));
     color: var(--muted);
     font-size: 13px;
   }
@@ -662,19 +680,111 @@
     .sports-grid { grid-template-columns: repeat(2, 1fr); }
     .cards-grid { grid-template-columns: repeat(2, 1fr); }
   }
+  @media (max-width: 768px) {
+    header {
+      padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 8px;
+      gap: 8px;
+    }
+    .brand { font-size: 18px; gap: 8px; margin-right: 0; }
+    .brand-logo { height: 34px; }
+    .header-cta { padding: 7px 11px; font-size: 13px; min-height: 40px; }
+    .menu-toggle { display: inline-flex; }
+    nav.topnav {
+      display: none;
+      order: 10;
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2px;
+      padding-top: 8px;
+      margin-top: 2px;
+      border-top: 1px solid var(--line);
+    }
+    header.nav-open nav.topnav { display: flex; }
+    nav.topnav a {
+      padding: 11px 12px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      font-size: 15px;
+    }
+  }
   @media (max-width: 600px) {
-    .hero h1 { font-size: 28px; }
-    .sports-grid, .cards-grid { grid-template-columns: 1fr; }
-    .modal-grid { grid-template-columns: 1fr; }
+    .wrap { padding: 0 14px; }
+    section { padding: 32px 0; }
+    .hero { padding: 26px 0 32px; }
+    .hero-grid { gap: 22px; }
+    .hero h1 { font-size: 27px; }
+    .hero p.lead { font-size: 14px; margin-bottom: 18px; }
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .hero-actions .btn { min-height: 44px; width: 100%; font-size: 13px; }
+    .hero-actions .btn:last-child { grid-column: 1 / -1; }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .stat-chip { padding: 8px 8px; font-size: 11px; }
+    .stat-chip b { font-size: 12px; }
+    .hero-trio { gap: 8px; }
+    .hero-card .img-box { padding: 5px; }
+    .hero-card .cap { padding: 6px 7px; }
+    .hero-card .cap .brand-tag { font-size: 9px; }
+    .hero-card .cap .player { font-size: 11px; }
+    .section-head { margin-bottom: 16px; gap: 10px; }
+    .section-head h2 { font-size: 21px; }
+    .store-card, .story-panel, .contact-card { padding: 16px; }
+    .store-card .btn, .contact-card .btn { width: 100%; min-height: 44px; }
+    .sports-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .sport-card { padding: 13px; gap: 6px; }
+    .sport-card h3 { font-size: 16px; }
+    .sport-card p { font-size: 12px; }
+    .filter-bar { padding: 10px; gap: 6px; }
+    .filter-bar button, .filter-bar select { min-height: 40px; padding: 6px 10px; }
+    .filter-bar select { font-size: 16px; }
     .filter-bar .count { margin-left: 0; width: 100%; }
+    .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .card-img-wrap { padding: 6px; }
+    .card-body { padding: 9px 10px; gap: 4px; }
+    .card-tags { gap: 4px; }
+    .card-tags .badge { font-size: 10px; padding: 1px 5px; }
+    .card-set { font-size: 11px; line-height: 1.3; }
+    .card-title { font-size: 13px; line-height: 1.3; }
+    .card-foot { padding-top: 6px; font-size: 11px; }
+    .modal-bg { padding: 10px; align-items: flex-end; }
+    .modal {
+      padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+      border-radius: 14px 14px 10px 10px;
+      max-height: 88vh;
+    }
+    .modal-grid { grid-template-columns: 1fr; gap: 14px; }
+    .modal-img img { max-height: 36vh; }
+    .modal h3 { font-size: 19px; }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .modal-actions .btn, .modal-actions button { min-height: 44px; width: 100%; }
+    .modal-actions #mClose { grid-column: 1 / -1; }
+    .footer-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .footer-links { gap: 12px; }
+  }
+  @media (max-width: 400px) {
+    header { padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px; gap: 6px; }
+    .brand { font-size: 16px; gap: 6px; }
+    .brand-logo { height: 30px; }
+    .header-cta { padding: 6px 9px; font-size: 12px; }
+    .menu-toggle { min-width: 40px; padding: 6px 8px; }
   }
 </style>
 </head>
 <body>
 
-<header>
+<header id="siteHeader">
   <a class="brand" href="#top"><img class="brand-logo" src="__LOGO_SRC__" alt="SkrillaKards logo"><span><b style="color:var(--text)">Skrilla</b>Kards</span></a>
-  <nav class="topnav" aria-label="Primary">
+  <nav class="topnav" id="topNav" aria-label="Primary">
     <a href="#stores">Shop &amp; Follow</a>
     <a href="#singles">Singles</a>
     <a href="#showcase">Card Showcase</a>
@@ -682,7 +792,8 @@
     <a href="#contact">Contact</a>
   </nav>
   <div class="spacer"></div>
-  <a class="btn primary" href="https://collx.app/Skrilla242" target="_blank" rel="noopener noreferrer">Shop on CollX</a>
+  <a class="btn primary header-cta" href="https://collx.app/Skrilla242" target="_blank" rel="noopener noreferrer">Shop on CollX</a>
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="topNav">&#9776;</button>
 </header>
 
 <main id="top">
@@ -1122,6 +1233,21 @@ document.addEventListener("keydown", e => {
 $("mClose").addEventListener("click", closeModal);
 $("cardModal").addEventListener("click", e => {
   if (e.target === $("cardModal")) closeModal();
+});
+
+const siteHeader = $("siteHeader");
+const menuToggle = $("menuToggle");
+menuToggle.addEventListener("click", () => {
+  const open = siteHeader.classList.toggle("nav-open");
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.innerHTML = open ? "&times;" : "&#9776;";
+});
+$("topNav").querySelectorAll("a").forEach(a => {
+  a.addEventListener("click", () => {
+    siteHeader.classList.remove("nav-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.innerHTML = "&#9776;";
+  });
 });
 
 renderHeroTrio();
